@@ -438,6 +438,13 @@ class CsvCliTests(unittest.TestCase):
         self.assertEqual(len(rows), 2)
         self.assertEqual(rows[1][0], "0")
 
+    def test_help_documents_encoding_option(self):
+        result = self.run_cli("--help")
+        self.assertEqual(result.returncode, 0)
+        self.assertIn("--encoding", result.stdout)
+
+
+
 
 
 
