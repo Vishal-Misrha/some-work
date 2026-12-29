@@ -216,6 +216,20 @@ class CsvCliTests(unittest.TestCase):
         self.assertEqual(len(rows), 2)
         self.assertEqual(len(rows[0]), len(rows[1]))
 
+    def test_utf8_file_input_works_by_default(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "article.txt"
+            source.write_text("café", encoding="utf-8")
+            result = subprocess.run(
+                [sys.executable, str(SCRIPT), str(source)],
+                capture_output=True,
+                text=True,
+            )
+        self.assertEqual(result.returncode, 0)
+        self.assertIn("Characters: 4", result.stdout)
+
+
+
 
 
 
