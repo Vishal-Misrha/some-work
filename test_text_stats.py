@@ -295,6 +295,21 @@ class CsvCliTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0)
         self.assertIn("--words-per-minute", result.stdout)
 
+    def test_json_file_input_reports_file_statistics(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "article.txt"
+            source.write_text("one two three", encoding="utf-8")
+            result = subprocess.run(
+                [sys.executable, str(SCRIPT), "--format", "json", str(source)],
+                capture_output=True,
+                text=True,
+            )
+        report = json.loads(result.stdout)
+        self.assertEqual(result.returncode, 0)
+        self.assertEqual(report["words"], 3)
+
+
+
 
 
 
