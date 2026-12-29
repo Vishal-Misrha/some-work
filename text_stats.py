@@ -49,6 +49,7 @@ def analyze_text(text: str, words_per_minute: int = DEFAULT_WORDS_PER_MINUTE) ->
     )
 
 def main() -> int:
+    """Parse arguments, analyze input, and write the requested report."""
     parser = argparse.ArgumentParser(
         description="Count text metrics and estimate reading time."
     )
