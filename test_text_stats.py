@@ -228,6 +228,14 @@ class CsvCliTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0)
         self.assertIn("Characters: 4", result.stdout)
 
+    def test_json_includes_whitespace_free_character_count(self):
+        result = self.run_cli("--format", "json")
+        report = json.loads(result.stdout)
+        self.assertEqual(result.returncode, 0)
+        self.assertEqual(report["characters_without_whitespace"], 5)
+
+
+
 
 
 
