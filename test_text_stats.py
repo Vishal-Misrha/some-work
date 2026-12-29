@@ -85,6 +85,19 @@ class CsvCliTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0)
         self.assertIn("0.1.0", result.stdout)
 
+    def test_non_utf8_input_uses_selected_encoding(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "article.txt"
+            source.write_bytes("café".encode("cp1252"))
+            result = subprocess.run(
+                [sys.executable, str(SCRIPT), "--encoding", "cp1252", str(source)],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(result.returncode, 0)
+            self.assertIn("Words: 1", result.stdout)
+            self.assertIn("Characters: 4", result.stdout)
+
     def test_output_cannot_replace_input_file(self):
         with tempfile.TemporaryDirectory() as directory:
             source = Path(directory) / "source.txt"
