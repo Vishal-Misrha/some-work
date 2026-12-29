@@ -241,6 +241,13 @@ class CsvCliTests(unittest.TestCase):
         self.assertEqual(len(rows), 1)
         self.assertEqual(len(rows[0]), 6)
 
+    def test_invalid_format_is_rejected(self):
+        result = self.run_cli("--format", "xml")
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("invalid choice", result.stderr)
+
+
+
 
 
 
