@@ -65,6 +65,8 @@ def main() -> int:
 
     if args.words_per_minute <= 0:
         parser.error("--words-per-minute must be greater than zero")
+    if args.csv_no_header and args.format != "csv":
+        parser.error("--csv-no-header requires --format csv")
 
     try:
         text = args.file.read_text(encoding=args.encoding) if args.file else sys.stdin.read()
