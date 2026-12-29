@@ -39,6 +39,12 @@ python text_stats.py --format json article.txt
 python text_stats.py --format csv article.txt
 ```
 
+Save a report to a file instead of printing it to the terminal:
+
+```sh
+python text_stats.py --format csv --output report.csv article.txt
+```
+
 Reports include `words`, `characters`, `characters_without_whitespace`, `lines`, `paragraphs`, and `reading_minutes`.
 
 Show the CLI version:
