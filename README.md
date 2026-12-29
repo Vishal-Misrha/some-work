@@ -87,3 +87,4 @@ Get-Content -Raw article.txt | python text_stats.py --format json
 
 
 When an `--output` path contains missing parent folders, the CLI creates them before writing the report.
+When saving a report with `--output`, the destination must differ from the input file. The CLI rejects a matching path to prevent replacing the source text.
