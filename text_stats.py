@@ -1,4 +1,4 @@
-"""Summarize text from a file or standard input."""
+"""Summarize text input with counts and a reading-time estimate."""
 
 from __future__ import annotations
 
