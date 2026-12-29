@@ -196,6 +196,15 @@ class CsvCliTests(unittest.TestCase):
         self.assertEqual(report["words"], 0)
         self.assertEqual(report["characters"], 0)
 
+    def test_json_output_includes_paragraph_statistics(self):
+        result = self.run_cli("--format", "json")
+        report = json.loads(result.stdout)
+        self.assertEqual(result.returncode, 0)
+        self.assertEqual(report["lines"], 1)
+        self.assertEqual(report["paragraphs"], 1)
+
+
+
 
 
 
