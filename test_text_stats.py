@@ -313,6 +313,18 @@ class CsvCliTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0)
         self.assertIn("Paragraphs: 1", result.stdout)
 
+    def test_text_report_counts_multiple_paragraphs(self):
+        result = subprocess.run(
+            [sys.executable, str(SCRIPT)],
+            input="first paragraph\n\nsecond paragraph",
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(result.returncode, 0)
+        self.assertIn("Paragraphs: 2", result.stdout)
+
+
+
 
 
 
