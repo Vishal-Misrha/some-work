@@ -450,6 +450,13 @@ class CsvCliTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0)
         self.assertEqual(set(report), expected)
 
+    def test_text_report_includes_reading_minutes(self):
+        result = self.run_cli()
+        self.assertEqual(result.returncode, 0)
+        self.assertIn("Reading time:", result.stdout)
+
+
+
 
 
 
