@@ -10,9 +10,7 @@ import sys
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
-
 VERSION = "0.1.0"
-
 
 @dataclass(frozen=True)
 class TextStats:
@@ -22,7 +20,6 @@ class TextStats:
     lines: int
     paragraphs: int
     reading_minutes: int
-
 
 def analyze_text(text: str, words_per_minute: int = 200) -> TextStats:
     """Return basic counts and an estimated reading time for *text*."""
@@ -49,7 +46,6 @@ def analyze_text(text: str, words_per_minute: int = 200) -> TextStats:
         reading_minutes=minutes,
     )
 
-
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Count words, characters, and lines in text."
@@ -67,6 +63,8 @@ def main() -> int:
         parser.error("--words-per-minute must be greater than zero")
     if args.csv_no_header and args.format != "csv":
         parser.error("--csv-no-header requires --format csv")
+    if args.file and args.output and args.file.resolve() == args.output.resolve():
+        parser.error("--output must not overwrite the input file")
 
     try:
         text = args.file.read_text(encoding=args.encoding) if args.file else sys.stdin.read()
@@ -105,7 +103,6 @@ def main() -> int:
     except OSError as error:
         parser.exit(1, f"{parser.prog}: {error}\n")
     return 0
-
 
 if __name__ == "__main__":
     raise SystemExit(main())
