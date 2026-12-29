@@ -50,7 +50,7 @@ def main() -> int:
 
     try:
         text = args.file.read_text(encoding="utf-8") if args.file else sys.stdin.read()
-    except OSError as error:
+    except (OSError, UnicodeError) as error:
         parser.exit(1, f"{parser.prog}: {error}\n")
 
     stats = analyze_text(text, args.words_per_minute)
