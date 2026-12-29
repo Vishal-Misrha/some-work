@@ -57,7 +57,7 @@ def main() -> int:
     parser.add_argument("--output", type=Path, help="write the report here, creating parent directories as needed")
     parser.add_argument("--words-per-minute", type=int, default=200, help="positive reading speed in words per minute (default: 200)")
     parser.add_argument("--format", choices=("text", "json", "csv"), default="text", help="output format (default: text)")
-    parser.add_argument("--csv-no-header", action="store_true", help="omit the header row in CSV output")
+    parser.add_argument("--csv-no-header", action="store_true", help="omit the first row from CSV output")
     parser.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
     args = parser.parse_args()
 
