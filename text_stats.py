@@ -53,7 +53,7 @@ def main() -> int:
         description="Count text metrics and estimate reading time."
     )
     parser.add_argument("file", nargs="?", type=Path, help="text file to analyze; reads stdin when omitted")
-    parser.add_argument("--encoding", default="utf-8", help="encoding used for input files (default: utf-8)")
+    parser.add_argument("--encoding", default="utf-8", help="encoding used to decode the input file (default: utf-8)")
     parser.add_argument("--output", type=Path, help="write the report to this file instead of standard output")
     parser.add_argument("--words-per-minute", type=int, default=200, help="reading speed used for the estimate (default: 200)")
     parser.add_argument("--format", choices=("text", "json", "csv"), default="text", help="output format (default: text)")
