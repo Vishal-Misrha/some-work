@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sys
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from pathlib import Path
 
 
@@ -15,6 +16,7 @@ class TextStats:
     characters_without_whitespace: int
     lines: int
     reading_minutes: int
+
 
 
 def analyze_text(text: str, words_per_minute: int = 200) -> TextStats:
@@ -35,9 +37,12 @@ def analyze_text(text: str, words_per_minute: int = 200) -> TextStats:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Count words, characters, and lines in text.")
+    parser = argparse.ArgumentParser(
+        description="Count words, characters, and lines in text."
+    )
     parser.add_argument("file", nargs="?", type=Path, help="UTF-8 text file; reads stdin when omitted")
     parser.add_argument("--words-per-minute", type=int, default=200, help="reading speed used for the estimate (default: 200)")
+    parser.add_argument("--format", choices=("text", "json"), default="text", help="output format (default: text)")
     args = parser.parse_args()
 
     if args.words_per_minute <= 0:
@@ -49,11 +54,14 @@ def main() -> int:
         parser.exit(1, f"{parser.prog}: {error}\n")
 
     stats = analyze_text(text, args.words_per_minute)
-    print(f"Words: {stats.words}")
-    print(f"Characters: {stats.characters}")
-    print(f"Characters (without whitespace): {stats.characters_without_whitespace}")
-    print(f"Lines: {stats.lines}")
-    print(f"Estimated reading time: {stats.reading_minutes} min")
+    if args.format == "json":
+        print(json.dumps(asdict(stats), indent=2))
+    else:
+        print(f"Words: {stats.words}")
+        print(f"Characters: {stats.characters}")
+        print(f"Characters (without whitespace): {stats.characters_without_whitespace}")
+        print(f"Lines: {stats.lines}")
+        print(f"Estimated reading time: {stats.reading_minutes} min")
     return 0
 
 
