@@ -285,6 +285,13 @@ class CsvCliTests(unittest.TestCase):
         self.assertEqual(rows[1][0], "0")
         self.assertTrue(all(value == "0" for value in rows[1]))
 
+    def test_zero_reading_speed_is_rejected_by_cli(self):
+        result = self.run_cli("--words-per-minute", "0")
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("words-per-minute", result.stderr)
+
+
+
 
 
 
