@@ -455,6 +455,15 @@ class CsvCliTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0)
         self.assertIn("Reading time:", result.stdout)
 
+    def test_csv_header_names_all_statistics(self):
+        result = self.run_cli("--format", "csv")
+        rows = list(csv.reader(io.StringIO(result.stdout)))
+        expected = ["words", "characters", "characters_without_whitespace", "lines", "paragraphs", "reading_minutes"]
+        self.assertEqual(result.returncode, 0)
+        self.assertEqual(rows[0], expected)
+
+
+
 
 
 
