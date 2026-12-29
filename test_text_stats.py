@@ -246,6 +246,14 @@ class CsvCliTests(unittest.TestCase):
         self.assertEqual(result.returncode, 2)
         self.assertIn("invalid choice", result.stderr)
 
+    def test_fast_reading_speed_still_rounds_up(self):
+        result = self.run_cli("--format", "json", "--words-per-minute", "4")
+        report = json.loads(result.stdout)
+        self.assertEqual(result.returncode, 0)
+        self.assertEqual(report["reading_minutes"], 1)
+
+
+
 
 
 
