@@ -10,6 +10,9 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 
 
+VERSION = "0.1.0"
+
+
 @dataclass(frozen=True)
 class TextStats:
     words: int
@@ -44,6 +47,7 @@ def main() -> int:
     parser.add_argument("--encoding", default="utf-8", help="encoding used for input files (default: utf-8)")
     parser.add_argument("--words-per-minute", type=int, default=200, help="reading speed used for the estimate (default: 200)")
     parser.add_argument("--format", choices=("text", "json", "csv"), default="text", help="output format (default: text)")
+    parser.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
     args = parser.parse_args()
 
     if args.words_per_minute <= 0:
