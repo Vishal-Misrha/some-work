@@ -98,6 +98,17 @@ class CsvCliTests(unittest.TestCase):
             self.assertIn("Words: 1", result.stdout)
             self.assertIn("Characters: 4", result.stdout)
 
+    def test_missing_input_file_returns_clear_error(self):
+        with tempfile.TemporaryDirectory() as directory:
+            missing = Path(directory) / "does-not-exist.txt"
+            result = subprocess.run(
+                [sys.executable, str(SCRIPT), str(missing)],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(result.returncode, 1)
+            self.assertIn("does-not-exist.txt", result.stderr)
+
     def test_output_cannot_replace_input_file(self):
         with tempfile.TemporaryDirectory() as directory:
             source = Path(directory) / "source.txt"
