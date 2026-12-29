@@ -203,6 +203,14 @@ class CsvCliTests(unittest.TestCase):
         self.assertEqual(report["lines"], 1)
         self.assertEqual(report["paragraphs"], 1)
 
+    def test_reading_time_uses_custom_speed(self):
+        result = self.run_cli("--format", "json", "--words-per-minute", "1")
+        report = json.loads(result.stdout)
+        self.assertEqual(result.returncode, 0)
+        self.assertEqual(report["reading_minutes"], 2)
+
+
+
 
 
 
