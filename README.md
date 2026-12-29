@@ -80,3 +80,7 @@ On Windows PowerShell, use `Get-Content` to send a file through standard input:
 ```powershell
 Get-Content article.txt | python text_stats.py --format json
 ```
+Add `-Raw` to read the file as a single string before it is piped:
+```powershell
+Get-Content -Raw article.txt | python text_stats.py --format json
+```
