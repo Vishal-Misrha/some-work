@@ -333,6 +333,15 @@ class CsvCliTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0)
         self.assertIn("Paragraphs: 0", result.stdout)
 
+    def test_csv_includes_whitespace_free_character_count(self):
+        result = self.run_cli("--format", "csv")
+        rows = list(csv.reader(io.StringIO(result.stdout)))
+        self.assertEqual(result.returncode, 0)
+        count_column = rows[0].index("characters_without_whitespace")
+        self.assertEqual(rows[1][count_column], "5")
+
+
+
 
 
 
