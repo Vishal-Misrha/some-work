@@ -290,6 +290,13 @@ class CsvCliTests(unittest.TestCase):
         self.assertEqual(result.returncode, 2)
         self.assertIn("words-per-minute", result.stderr)
 
+    def test_help_includes_reading_speed_option(self):
+        result = self.run_cli("--help")
+        self.assertEqual(result.returncode, 0)
+        self.assertIn("--words-per-minute", result.stdout)
+
+
+
 
 
 
