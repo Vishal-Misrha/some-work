@@ -167,5 +167,15 @@ class CsvCliTests(unittest.TestCase):
             self.assertEqual(result.stdout, "")
 
 
+    def test_help_lists_main_options(self):
+        result = self.run_cli("--help")
+        self.assertEqual(result.returncode, 0)
+        self.assertIn("--format", result.stdout)
+        self.assertIn("--output", result.stdout)
+
+
+
+
+
 if __name__ == "__main__":
     unittest.main()
