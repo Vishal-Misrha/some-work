@@ -84,3 +84,6 @@ Add `-Raw` to read the file as a single string before it is piped:
 ```powershell
 Get-Content -Raw article.txt | python text_stats.py --format json
 ```
+
+
+When an `--output` path contains missing parent folders, the CLI creates them before writing the report.
