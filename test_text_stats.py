@@ -414,6 +414,19 @@ class CsvCliTests(unittest.TestCase):
         self.assertEqual(result.returncode, 2)
         self.assertIn("words-per-minute", result.stderr)
 
+    def test_json_custom_speed_counts_all_words(self):
+        result = subprocess.run(
+            [sys.executable, str(SCRIPT), "--format", "json", "--words-per-minute", "2"],
+            input="one two three four",
+            capture_output=True,
+            text=True,
+        )
+        report = json.loads(result.stdout)
+        self.assertEqual(result.returncode, 0)
+        self.assertEqual(report["reading_minutes"], 2)
+
+
+
 
 
 
