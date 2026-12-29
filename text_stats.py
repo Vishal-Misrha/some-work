@@ -52,7 +52,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(
         description="Count text metrics and estimate reading time."
     )
-    parser.add_argument("file", nargs="?", type=Path, help="UTF-8 text file; reads stdin when omitted")
+    parser.add_argument("file", nargs="?", type=Path, help="text file to analyze; reads stdin when omitted")
     parser.add_argument("--encoding", default="utf-8", help="encoding used for input files (default: utf-8)")
     parser.add_argument("--output", type=Path, help="write the report to this file instead of standard output")
     parser.add_argument("--words-per-minute", type=int, default=200, help="reading speed used for the estimate (default: 200)")
