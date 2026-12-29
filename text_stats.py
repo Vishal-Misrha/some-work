@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import io
 import json
 import sys
 from dataclasses import asdict, dataclass
@@ -55,6 +56,7 @@ def main() -> int:
     )
     parser.add_argument("file", nargs="?", type=Path, help="UTF-8 text file; reads stdin when omitted")
     parser.add_argument("--encoding", default="utf-8", help="encoding used for input files (default: utf-8)")
+    parser.add_argument("--output", type=Path, help="write the report to this file instead of standard output")
     parser.add_argument("--words-per-minute", type=int, default=200, help="reading speed used for the estimate (default: 200)")
     parser.add_argument("--format", choices=("text", "json", "csv"), default="text", help="output format (default: text)")
     parser.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
@@ -70,19 +72,33 @@ def main() -> int:
 
     stats = analyze_text(text, args.words_per_minute)
     if args.format == "json":
-        print(json.dumps(asdict(stats), indent=2))
+        report = json.dumps(asdict(stats), indent=2)
     elif args.format == "csv":
         values = asdict(stats)
-        writer = csv.writer(sys.stdout)
+        buffer = io.StringIO(newline="")
+        writer = csv.writer(buffer)
         writer.writerow(values.keys())
         writer.writerow(values.values())
+        report = buffer.getvalue().rstrip("\r\n")
     else:
-        print(f"Words: {stats.words}")
-        print(f"Characters: {stats.characters}")
-        print(f"Characters (without whitespace): {stats.characters_without_whitespace}")
-        print(f"Lines: {stats.lines}")
-        print(f"Paragraphs: {stats.paragraphs}")
-        print(f"Estimated reading time: {stats.reading_minutes} min")
+        report = "\n".join(
+            (
+                f"Words: {stats.words}",
+                f"Characters: {stats.characters}",
+                f"Characters (without whitespace): {stats.characters_without_whitespace}",
+                f"Lines: {stats.lines}",
+                f"Paragraphs: {stats.paragraphs}",
+                f"Estimated reading time: {stats.reading_minutes} min",
+            )
+        )
+
+    try:
+        if args.output:
+            args.output.write_text(report + "\n", encoding="utf-8")
+        else:
+            print(report)
+    except OSError as error:
+        parser.exit(1, f"{parser.prog}: {error}\n")
     return 0
 
 
