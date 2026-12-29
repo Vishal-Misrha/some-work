@@ -22,6 +22,10 @@ class AnalyzeTextTests(unittest.TestCase):
         self.assertEqual(stats.paragraphs, 2)
         self.assertEqual(stats.reading_minutes, 1)
 
+    def test_paragraphs_ignore_extra_blank_lines(self):
+        stats = analyze_text("first\n \n\nsecond")
+        self.assertEqual(stats.paragraphs, 2)
+
     def test_empty_text_has_zero_counts(self):
         stats = analyze_text("")
         self.assertEqual(stats.words, 0)
