@@ -67,6 +67,11 @@ class CsvCliTests(unittest.TestCase):
         self.assertEqual(result.returncode, 2)
         self.assertIn("requires --format csv", result.stderr)
 
+    def test_csv_no_header_rejects_json_format(self):
+        result = self.run_cli("--format", "json", "--csv-no-header")
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("requires --format csv", result.stderr)
+
     def test_json_output_contains_statistics(self):
         result = self.run_cli("--format", "json")
         report = json.loads(result.stdout)
