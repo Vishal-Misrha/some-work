@@ -1,6 +1,14 @@
+import csv
+import io
+import subprocess
+import sys
 import unittest
+from pathlib import Path
 
 from text_stats import analyze_text
+
+
+SCRIPT = Path(__file__).with_name("text_stats.py")
 
 
 class AnalyzeTextTests(unittest.TestCase):
@@ -26,6 +34,38 @@ class AnalyzeTextTests(unittest.TestCase):
     def test_reading_speed_must_be_positive(self):
         with self.assertRaises(ValueError):
             analyze_text("some text", words_per_minute=0)
+
+
+class CsvCliTests(unittest.TestCase):
+    def run_cli(self, *arguments):
+        return subprocess.run(
+            [sys.executable, str(SCRIPT), *arguments],
+            input="one two",
+            capture_output=True,
+            text=True,
+        )
+
+    def test_csv_output_includes_header_by_default(self):
+        result = self.run_cli("--format", "csv")
+        rows = list(csv.reader(io.StringIO(result.stdout)))
+
+        self.assertEqual(result.returncode, 0)
+        self.assertEqual(rows[0][0], "words")
+        self.assertEqual(rows[1][0], "2")
+
+    def test_csv_no_header_outputs_only_values(self):
+        result = self.run_cli("--format", "csv", "--csv-no-header")
+        rows = list(csv.reader(io.StringIO(result.stdout)))
+
+        self.assertEqual(result.returncode, 0)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0][0], "2")
+
+    def test_csv_no_header_requires_csv_format(self):
+        result = self.run_cli("--csv-no-header")
+
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("requires --format csv", result.stderr)
 
 
 if __name__ == "__main__":
