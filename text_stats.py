@@ -1,0 +1,61 @@
+"""Summarize text from a file or standard input."""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from dataclasses import dataclass
+from pathlib import Path
+
+
+@dataclass(frozen=True)
+class TextStats:
+    words: int
+    characters: int
+    characters_without_whitespace: int
+    lines: int
+    reading_minutes: int
+
+
+def analyze_text(text: str, words_per_minute: int = 200) -> TextStats:
+    """Return basic counts and an estimated reading time for *text*."""
+    if words_per_minute <= 0:
+        raise ValueError("words_per_minute must be greater than zero")
+
+    words = text.split()
+    count = len(words)
+    minutes = (count + words_per_minute - 1) // words_per_minute
+    return TextStats(
+        words=count,
+        characters=len(text),
+        characters_without_whitespace=sum(not char.isspace() for char in text),
+        lines=len(text.splitlines()),
+        reading_minutes=minutes,
+    )
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Count words, characters, and lines in text.")
+    parser.add_argument("file", nargs="?", type=Path, help="UTF-8 text file; reads stdin when omitted")
+    parser.add_argument("--words-per-minute", type=int, default=200, help="reading speed used for the estimate (default: 200)")
+    args = parser.parse_args()
+
+    if args.words_per_minute <= 0:
+        parser.error("--words-per-minute must be greater than zero")
+
+    try:
+        text = args.file.read_text(encoding="utf-8") if args.file else sys.stdin.read()
+    except OSError as error:
+        parser.exit(1, f"{parser.prog}: {error}\n")
+
+    stats = analyze_text(text, args.words_per_minute)
+    print(f"Words: {stats.words}")
+    print(f"Characters: {stats.characters}")
+    print(f"Characters (without whitespace): {stats.characters_without_whitespace}")
+    print(f"Lines: {stats.lines}")
+    print(f"Estimated reading time: {stats.reading_minutes} min")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
