@@ -431,6 +431,15 @@ class CsvCliTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0)
         self.assertEqual(report["paragraphs"], 0)
 
+    def test_csv_empty_input_has_one_zero_data_row(self):
+        result = subprocess.run([sys.executable, str(SCRIPT), "--format", "csv"], input="", capture_output=True, text=True)
+        rows = list(csv.reader(io.StringIO(result.stdout)))
+        self.assertEqual(result.returncode, 0)
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(rows[1][0], "0")
+
+
+
 
 
 
