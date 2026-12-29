@@ -15,7 +15,7 @@ DEFAULT_WORDS_PER_MINUTE = 200
 
 @dataclass(frozen=True)
 class TextStats:
-    """Counts and reading-time estimate for a text input."""
+    """Summary metrics: counts, paragraph total, and reading-time estimate."""
     words: int
     characters: int
     characters_without_whitespace: int
