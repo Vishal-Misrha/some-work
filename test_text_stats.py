@@ -273,6 +273,20 @@ class CsvCliTests(unittest.TestCase):
         reading_minutes = rows[0].index("reading_minutes")
         self.assertEqual(rows[1][reading_minutes], "1")
 
+    def test_empty_stdin_csv_outputs_zero_statistics(self):
+        result = subprocess.run(
+            [sys.executable, str(SCRIPT), "--format", "csv"],
+            input="",
+            capture_output=True,
+            text=True,
+        )
+        rows = list(csv.reader(io.StringIO(result.stdout)))
+        self.assertEqual(result.returncode, 0)
+        self.assertEqual(rows[1][0], "0")
+        self.assertTrue(all(value == "0" for value in rows[1]))
+
+
+
 
 
 
