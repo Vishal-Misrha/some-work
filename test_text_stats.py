@@ -98,6 +98,18 @@ class CsvCliTests(unittest.TestCase):
             self.assertIn("Words: 1", result.stdout)
             self.assertIn("Characters: 4", result.stdout)
 
+    def test_unknown_encoding_returns_clear_error(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "article.txt"
+            source.write_text("hello", encoding="utf-8")
+            result = subprocess.run(
+                [sys.executable, str(SCRIPT), "--encoding", "no-such-encoding", str(source)],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(result.returncode, 1)
+            self.assertIn("no-such-encoding", result.stderr)
+
     def test_missing_input_file_returns_clear_error(self):
         with tempfile.TemporaryDirectory() as directory:
             missing = Path(directory) / "does-not-exist.txt"
