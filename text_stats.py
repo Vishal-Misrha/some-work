@@ -11,6 +11,7 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 
 VERSION = "0.1.0"
+DEFAULT_WORDS_PER_MINUTE = 200
 
 @dataclass(frozen=True)
 class TextStats:
@@ -22,7 +23,7 @@ class TextStats:
     paragraphs: int
     reading_minutes: int
 
-def analyze_text(text: str, words_per_minute: int = 200) -> TextStats:
+def analyze_text(text: str, words_per_minute: int = DEFAULT_WORDS_PER_MINUTE) -> TextStats:
     """Count words, characters, lines, paragraphs, and estimated reading minutes."""
     if words_per_minute <= 0:
         raise ValueError("words_per_minute must be greater than zero")
