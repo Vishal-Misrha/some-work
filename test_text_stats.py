@@ -9,7 +9,6 @@ from pathlib import Path
 
 from text_stats import analyze_text
 
-
 SCRIPT = Path(__file__).with_name("text_stats.py")
 
 
@@ -71,6 +70,12 @@ class CsvCliTests(unittest.TestCase):
         self.assertEqual(report["words"], 2)
         self.assertEqual(report["characters"], 7)
 
+    def test_reading_time_rounds_partial_minutes_up(self):
+        result = self.run_cli("--format", "json", "--words-per-minute", "2")
+        report = json.loads(result.stdout)
+        self.assertEqual(result.returncode, 0)
+        self.assertEqual(report["reading_minutes"], 1)
+
     def test_output_cannot_replace_input_file(self):
         with tempfile.TemporaryDirectory() as directory:
             source = Path(directory) / "source.txt"
@@ -80,7 +85,6 @@ class CsvCliTests(unittest.TestCase):
                 capture_output=True,
                 text=True,
             )
-
             self.assertEqual(result.returncode, 2)
             self.assertIn("must not overwrite the input file", result.stderr)
             self.assertEqual(source.read_text(encoding="utf-8"), "keep this text")
