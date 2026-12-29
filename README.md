@@ -76,3 +76,7 @@ The tool reads standard input, so you can pass text from another command directl
 ```sh
 cat article.txt | python text_stats.py --format json
 ```
+On Windows PowerShell, use `Get-Content` to send a file through standard input:
+```powershell
+Get-Content article.txt | python text_stats.py --format json
+```
