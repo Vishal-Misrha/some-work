@@ -71,3 +71,8 @@ print(stats.words)
 ```
 ## Counting behavior
 Words are separated by whitespace, and character totals include spaces unless you read the `characters_without_whitespace` field. Paragraph counts include non-empty blocks separated by blank lines.
+## Piping text from another command
+The tool reads standard input, so you can pass text from another command directly into the analyzer. For example, on macOS or Linux:
+```sh
+cat article.txt | python text_stats.py --format json
+```
