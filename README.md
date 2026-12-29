@@ -1,6 +1,6 @@
 # Text Statistics CLI
 
-A small Python command-line tool that reports word, character, and line counts for a UTF-8 text file or standard input. It also estimates reading time.
+A small Python command-line tool that reports word, character, line, and paragraph counts for text files or standard input. It also estimates reading time.
 
 ## Requirements
 
@@ -8,7 +8,7 @@ Python 3.7 or newer. The tool uses only the Python standard library.
 
 ## Usage
 
-Analyze a file:
+Analyze a UTF-8 file:
 
 ```sh
 python text_stats.py article.txt
@@ -20,19 +20,32 @@ Read from standard input:
 python text_stats.py < article.txt
 ```
 
+Choose an encoding for a file when it is not UTF-8:
+
+```sh
+python text_stats.py --encoding cp1252 article.txt
+```
+
 Choose a reading speed in words per minute (the default is 200):
 
 ```sh
 python text_stats.py --words-per-minute 250 article.txt
 ```
 
-Print machine-readable JSON for scripts and other tools:
+Print machine-readable JSON or CSV for scripts and other tools:
 
 ```sh
 python text_stats.py --format json article.txt
+python text_stats.py --format csv article.txt
 ```
 
-The JSON object contains `words`, `characters`, `characters_without_whitespace`, `lines`, and `reading_minutes`.
+Reports include `words`, `characters`, `characters_without_whitespace`, `lines`, `paragraphs`, and `reading_minutes`.
+
+Show the CLI version:
+
+```sh
+python text_stats.py --version
+```
 
 ## Python API
 
