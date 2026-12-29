@@ -209,6 +209,15 @@ class CsvCliTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0)
         self.assertEqual(report["reading_minutes"], 2)
 
+    def test_csv_header_and_data_have_matching_columns(self):
+        result = self.run_cli("--format", "csv")
+        rows = list(csv.reader(io.StringIO(result.stdout)))
+        self.assertEqual(result.returncode, 0)
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(len(rows[0]), len(rows[1]))
+
+
+
 
 
 
