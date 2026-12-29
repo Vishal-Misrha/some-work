@@ -89,6 +89,19 @@ class CsvCliTests(unittest.TestCase):
             self.assertIn("must not overwrite the input file", result.stderr)
             self.assertEqual(source.read_text(encoding="utf-8"), "keep this text")
 
+    def test_output_creates_missing_parent_directories(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "nested" / "reports" / "summary.txt"
+            result = subprocess.run(
+                [sys.executable, str(SCRIPT), "--output", str(output)],
+                input="one two",
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(result.returncode, 0)
+            self.assertTrue(output.is_file())
+            self.assertIn("Words: 2", output.read_text(encoding="utf-8"))
+
 
 if __name__ == "__main__":
     unittest.main()
