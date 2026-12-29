@@ -55,7 +55,7 @@ def main() -> int:
     parser.add_argument("file", nargs="?", type=Path, help="text file to analyze; reads stdin when omitted")
     parser.add_argument("--encoding", default="utf-8", help="encoding used to decode the input file (default: utf-8)")
     parser.add_argument("--output", type=Path, help="write the report here, creating parent directories as needed")
-    parser.add_argument("--words-per-minute", type=int, default=200, help="reading speed used for the estimate (default: 200)")
+    parser.add_argument("--words-per-minute", type=int, default=200, help="positive reading speed in words per minute (default: 200)")
     parser.add_argument("--format", choices=("text", "json", "csv"), default="text", help="output format (default: text)")
     parser.add_argument("--csv-no-header", action="store_true", help="omit the header row in CSV output")
     parser.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
