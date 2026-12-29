@@ -147,6 +147,20 @@ class CsvCliTests(unittest.TestCase):
             self.assertTrue(output.is_file())
             self.assertIn("Words: 2", output.read_text(encoding="utf-8"))
 
+    def test_json_report_can_be_written_to_output_file(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "report.json"
+            result = subprocess.run(
+                [sys.executable, str(SCRIPT), "--format", "json", "--output", str(output)],
+                input="one two",
+                capture_output=True,
+                text=True,
+            )
+            report = json.loads(output.read_text(encoding="utf-8"))
+            self.assertEqual(result.returncode, 0)
+            self.assertEqual(report["words"], 2)
+            self.assertEqual(result.stdout, "")
+
 
 if __name__ == "__main__":
     unittest.main()
