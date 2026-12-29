@@ -3,6 +3,7 @@ import io
 import json
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -15,7 +16,6 @@ SCRIPT = Path(__file__).with_name("text_stats.py")
 class AnalyzeTextTests(unittest.TestCase):
     def test_counts_words_characters_lines_and_paragraphs(self):
         stats = analyze_text("Hello world\n\nsecond line")
-
         self.assertEqual(stats.words, 4)
         self.assertEqual(stats.characters, 24)
         self.assertEqual(stats.characters_without_whitespace, 20)
@@ -25,7 +25,6 @@ class AnalyzeTextTests(unittest.TestCase):
 
     def test_empty_text_has_zero_counts(self):
         stats = analyze_text("")
-
         self.assertEqual(stats.words, 0)
         self.assertEqual(stats.characters, 0)
         self.assertEqual(stats.lines, 0)
@@ -49,7 +48,6 @@ class CsvCliTests(unittest.TestCase):
     def test_csv_output_includes_header_by_default(self):
         result = self.run_cli("--format", "csv")
         rows = list(csv.reader(io.StringIO(result.stdout)))
-
         self.assertEqual(result.returncode, 0)
         self.assertEqual(rows[0][0], "words")
         self.assertEqual(rows[1][0], "2")
@@ -57,24 +55,35 @@ class CsvCliTests(unittest.TestCase):
     def test_csv_no_header_outputs_only_values(self):
         result = self.run_cli("--format", "csv", "--csv-no-header")
         rows = list(csv.reader(io.StringIO(result.stdout)))
-
         self.assertEqual(result.returncode, 0)
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0][0], "2")
 
     def test_csv_no_header_requires_csv_format(self):
         result = self.run_cli("--csv-no-header")
-
         self.assertEqual(result.returncode, 2)
         self.assertIn("requires --format csv", result.stderr)
 
     def test_json_output_contains_statistics(self):
         result = self.run_cli("--format", "json")
         report = json.loads(result.stdout)
-
         self.assertEqual(result.returncode, 0)
         self.assertEqual(report["words"], 2)
         self.assertEqual(report["characters"], 7)
+
+    def test_output_cannot_replace_input_file(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "source.txt"
+            source.write_text("keep this text", encoding="utf-8")
+            result = subprocess.run(
+                [sys.executable, str(SCRIPT), str(source), "--output", str(source)],
+                capture_output=True,
+                text=True,
+            )
+
+            self.assertEqual(result.returncode, 2)
+            self.assertIn("must not overwrite the input file", result.stderr)
+            self.assertEqual(source.read_text(encoding="utf-8"), "keep this text")
 
 
 if __name__ == "__main__":
