@@ -384,5 +384,18 @@ class CsvCliTests(unittest.TestCase):
 
 
 
+
+
+    def test_json_reports_multiple_paragraphs(self):
+        result = subprocess.run(
+            [sys.executable, str(SCRIPT), "--format", "json"],
+            input="first paragraph\n\nsecond paragraph",
+            capture_output=True,
+            text=True,
+        )
+        report = json.loads(result.stdout)
+        self.assertEqual(result.returncode, 0)
+        self.assertEqual(report["paragraphs"], 2)
+
 if __name__ == "__main__":
     unittest.main()
