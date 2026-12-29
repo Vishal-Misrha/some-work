@@ -173,6 +173,19 @@ class CsvCliTests(unittest.TestCase):
         self.assertIn("--format", result.stdout)
         self.assertIn("--output", result.stdout)
 
+    def test_empty_stdin_reports_zero_counts(self):
+        result = subprocess.run(
+            [sys.executable, str(SCRIPT)],
+            input="",
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(result.returncode, 0)
+        self.assertIn("Words: 0", result.stdout)
+        self.assertIn("Characters: 0", result.stdout)
+
+
+
 
 
 
