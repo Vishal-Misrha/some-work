@@ -397,5 +397,19 @@ class CsvCliTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0)
         self.assertEqual(report["paragraphs"], 2)
 
+    def test_csv_reports_multiple_paragraphs(self):
+        result = subprocess.run(
+            [sys.executable, str(SCRIPT), "--format", "csv"],
+            input="first\n\nsecond",
+            capture_output=True,
+            text=True,
+        )
+        rows = list(csv.reader(io.StringIO(result.stdout)))
+        self.assertEqual(result.returncode, 0)
+        paragraph_column = rows[0].index("paragraphs")
+        self.assertEqual(rows[1][paragraph_column], "2")
+
+
+
 if __name__ == "__main__":
     unittest.main()
