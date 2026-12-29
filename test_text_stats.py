@@ -1,5 +1,6 @@
 import csv
 import io
+import json
 import subprocess
 import sys
 import unittest
@@ -66,6 +67,14 @@ class CsvCliTests(unittest.TestCase):
 
         self.assertEqual(result.returncode, 2)
         self.assertIn("requires --format csv", result.stderr)
+
+    def test_json_output_contains_statistics(self):
+        result = self.run_cli("--format", "json")
+        report = json.loads(result.stdout)
+
+        self.assertEqual(result.returncode, 0)
+        self.assertEqual(report["words"], 2)
+        self.assertEqual(report["characters"], 7)
 
 
 if __name__ == "__main__":
