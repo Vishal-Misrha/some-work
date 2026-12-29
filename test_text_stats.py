@@ -443,6 +443,15 @@ class CsvCliTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0)
         self.assertIn("--encoding", result.stdout)
 
+    def test_json_includes_all_statistic_fields(self):
+        result = self.run_cli("--format", "json")
+        report = json.loads(result.stdout)
+        expected = {"words", "characters", "characters_without_whitespace", "lines", "paragraphs", "reading_minutes"}
+        self.assertEqual(result.returncode, 0)
+        self.assertEqual(set(report), expected)
+
+
+
 
 
 
