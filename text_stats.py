@@ -50,7 +50,7 @@ def analyze_text(text: str, words_per_minute: int = DEFAULT_WORDS_PER_MINUTE) ->
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Count words, characters, and lines in text."
+        description="Count text metrics and estimate reading time."
     )
     parser.add_argument("file", nargs="?", type=Path, help="UTF-8 text file; reads stdin when omitted")
     parser.add_argument("--encoding", default="utf-8", help="encoding used for input files (default: utf-8)")
