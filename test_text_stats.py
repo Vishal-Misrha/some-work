@@ -409,6 +409,13 @@ class CsvCliTests(unittest.TestCase):
         paragraph_column = rows[0].index("paragraphs")
         self.assertEqual(rows[1][paragraph_column], "2")
 
+    def test_negative_reading_speed_is_rejected_by_cli(self):
+        result = self.run_cli("--words-per-minute", "-1")
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("words-per-minute", result.stderr)
+
+
+
 
 
 if __name__ == "__main__":
