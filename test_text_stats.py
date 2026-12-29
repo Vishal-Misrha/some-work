@@ -184,6 +184,20 @@ class CsvCliTests(unittest.TestCase):
         self.assertIn("Words: 0", result.stdout)
         self.assertIn("Characters: 0", result.stdout)
 
+    def test_empty_stdin_json_reports_zero_words(self):
+        result = subprocess.run(
+            [sys.executable, str(SCRIPT), "--format", "json"],
+            input="",
+            capture_output=True,
+            text=True,
+        )
+        report = json.loads(result.stdout)
+        self.assertEqual(result.returncode, 0)
+        self.assertEqual(report["words"], 0)
+        self.assertEqual(report["characters"], 0)
+
+
+
 
 
 
