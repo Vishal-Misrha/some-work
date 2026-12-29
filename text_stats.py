@@ -23,7 +23,7 @@ class TextStats:
     reading_minutes: int
 
 def analyze_text(text: str, words_per_minute: int = 200) -> TextStats:
-    """Return basic counts and an estimated reading time for *text*."""
+    """Count words, characters, lines, paragraphs, and estimated reading minutes."""
     if words_per_minute <= 0:
         raise ValueError("words_per_minute must be greater than zero")
 
