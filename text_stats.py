@@ -19,6 +19,7 @@ class TextStats:
     characters: int
     characters_without_whitespace: int
     lines: int
+    paragraphs: int
     reading_minutes: int
 
 
@@ -29,12 +30,21 @@ def analyze_text(text: str, words_per_minute: int = 200) -> TextStats:
 
     words = text.split()
     count = len(words)
+    paragraphs = 0
+    inside_paragraph = False
+    for line in text.splitlines():
+        has_content = bool(line.strip())
+        if has_content and not inside_paragraph:
+            paragraphs += 1
+        inside_paragraph = has_content
+
     minutes = (count + words_per_minute - 1) // words_per_minute
     return TextStats(
         words=count,
         characters=len(text),
         characters_without_whitespace=sum(not char.isspace() for char in text),
         lines=len(text.splitlines()),
+        paragraphs=paragraphs,
         reading_minutes=minutes,
     )
 
@@ -71,6 +81,7 @@ def main() -> int:
         print(f"Characters: {stats.characters}")
         print(f"Characters (without whitespace): {stats.characters_without_whitespace}")
         print(f"Lines: {stats.lines}")
+        print(f"Paragraphs: {stats.paragraphs}")
         print(f"Estimated reading time: {stats.reading_minutes} min")
     return 0
 
