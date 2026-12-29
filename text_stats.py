@@ -41,6 +41,7 @@ def main() -> int:
         description="Count words, characters, and lines in text."
     )
     parser.add_argument("file", nargs="?", type=Path, help="UTF-8 text file; reads stdin when omitted")
+    parser.add_argument("--encoding", default="utf-8", help="encoding used for input files (default: utf-8)")
     parser.add_argument("--words-per-minute", type=int, default=200, help="reading speed used for the estimate (default: 200)")
     parser.add_argument("--format", choices=("text", "json", "csv"), default="text", help="output format (default: text)")
     args = parser.parse_args()
@@ -49,8 +50,8 @@ def main() -> int:
         parser.error("--words-per-minute must be greater than zero")
 
     try:
-        text = args.file.read_text(encoding="utf-8") if args.file else sys.stdin.read()
-    except (OSError, UnicodeError) as error:
+        text = args.file.read_text(encoding=args.encoding) if args.file else sys.stdin.read()
+    except (OSError, UnicodeError, LookupError) as error:
         parser.exit(1, f"{parser.prog}: {error}\n")
 
     stats = analyze_text(text, args.words_per_minute)
