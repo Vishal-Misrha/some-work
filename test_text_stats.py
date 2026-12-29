@@ -425,6 +425,14 @@ class CsvCliTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0)
         self.assertEqual(report["reading_minutes"], 2)
 
+    def test_json_empty_input_has_zero_paragraphs(self):
+        result = subprocess.run([sys.executable, str(SCRIPT), "--format", "json"], input="", capture_output=True, text=True)
+        report = json.loads(result.stdout)
+        self.assertEqual(result.returncode, 0)
+        self.assertEqual(report["paragraphs"], 0)
+
+
+
 
 
 
