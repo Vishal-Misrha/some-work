@@ -266,6 +266,15 @@ class CsvCliTests(unittest.TestCase):
             self.assertEqual(result.stdout, "")
             self.assertIn("Words: 2", output.read_text(encoding="utf-8"))
 
+    def test_csv_reading_minutes_match_json_value(self):
+        result = self.run_cli("--format", "csv")
+        rows = list(csv.reader(io.StringIO(result.stdout)))
+        self.assertEqual(result.returncode, 0)
+        reading_minutes = rows[0].index("reading_minutes")
+        self.assertEqual(rows[1][reading_minutes], "1")
+
+
+
 
 
 
