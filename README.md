@@ -69,3 +69,5 @@ from text_stats import analyze_text
 stats = analyze_text("A short example.")
 print(stats.words)
 ```
+## Counting behavior
+Words are separated by whitespace, and character totals include spaces unless you read the `characters_without_whitespace` field. Paragraph counts include non-empty blocks separated by blank lines.
