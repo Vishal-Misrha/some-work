@@ -308,6 +308,13 @@ class CsvCliTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0)
         self.assertEqual(report["words"], 3)
 
+    def test_default_text_report_includes_paragraph_count(self):
+        result = self.run_cli()
+        self.assertEqual(result.returncode, 0)
+        self.assertIn("Paragraphs: 1", result.stdout)
+
+
+
 
 
 
