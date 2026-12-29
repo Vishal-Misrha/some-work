@@ -39,6 +39,12 @@ python text_stats.py --format json article.txt
 python text_stats.py --format csv article.txt
 ```
 
+Omit the CSV header row for values-only pipelines:
+
+```sh
+python text_stats.py --format csv --csv-no-header article.txt
+```
+
 Save a report to a file instead of printing it to the terminal:
 
 ```sh
