@@ -252,6 +252,22 @@ class CsvCliTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0)
         self.assertEqual(report["reading_minutes"], 1)
 
+    def test_file_input_can_write_text_report_to_file(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "article.txt"
+            output = Path(directory) / "summary.txt"
+            source.write_text("one two", encoding="utf-8")
+            result = subprocess.run(
+                [sys.executable, str(SCRIPT), str(source), "--output", str(output)],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(result.returncode, 0)
+            self.assertEqual(result.stdout, "")
+            self.assertIn("Words: 2", output.read_text(encoding="utf-8"))
+
+
+
 
 
 
