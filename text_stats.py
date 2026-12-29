@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import sys
 from dataclasses import asdict, dataclass
@@ -16,7 +17,6 @@ class TextStats:
     characters_without_whitespace: int
     lines: int
     reading_minutes: int
-
 
 
 def analyze_text(text: str, words_per_minute: int = 200) -> TextStats:
@@ -42,7 +42,7 @@ def main() -> int:
     )
     parser.add_argument("file", nargs="?", type=Path, help="UTF-8 text file; reads stdin when omitted")
     parser.add_argument("--words-per-minute", type=int, default=200, help="reading speed used for the estimate (default: 200)")
-    parser.add_argument("--format", choices=("text", "json"), default="text", help="output format (default: text)")
+    parser.add_argument("--format", choices=("text", "json", "csv"), default="text", help="output format (default: text)")
     args = parser.parse_args()
 
     if args.words_per_minute <= 0:
@@ -56,6 +56,11 @@ def main() -> int:
     stats = analyze_text(text, args.words_per_minute)
     if args.format == "json":
         print(json.dumps(asdict(stats), indent=2))
+    elif args.format == "csv":
+        values = asdict(stats)
+        writer = csv.writer(sys.stdout)
+        writer.writerow(values.keys())
+        writer.writerow(values.values())
     else:
         print(f"Words: {stats.words}")
         print(f"Characters: {stats.characters}")
