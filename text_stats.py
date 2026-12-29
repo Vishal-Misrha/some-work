@@ -14,6 +14,7 @@ VERSION = "0.1.0"
 
 @dataclass(frozen=True)
 class TextStats:
+    """Counts and reading-time estimate for a text input."""
     words: int
     characters: int
     characters_without_whitespace: int
