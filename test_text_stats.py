@@ -323,6 +323,18 @@ class CsvCliTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0)
         self.assertIn("Paragraphs: 2", result.stdout)
 
+    def test_empty_text_report_has_zero_paragraphs(self):
+        result = subprocess.run(
+            [sys.executable, str(SCRIPT)],
+            input="",
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(result.returncode, 0)
+        self.assertIn("Paragraphs: 0", result.stdout)
+
+
+
 
 
 
