@@ -234,6 +234,15 @@ class CsvCliTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0)
         self.assertEqual(report["characters_without_whitespace"], 5)
 
+    def test_csv_without_header_keeps_all_statistics(self):
+        result = self.run_cli("--format", "csv", "--csv-no-header")
+        rows = list(csv.reader(io.StringIO(result.stdout)))
+        self.assertEqual(result.returncode, 0)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(len(rows[0]), 6)
+
+
+
 
 
 
